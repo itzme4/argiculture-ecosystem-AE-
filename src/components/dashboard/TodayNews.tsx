@@ -5,7 +5,9 @@ import { ArrowRight, Newspaper } from 'lucide-react'
 import Badge from '@/components/ui/Badge'
 import { TODAY_NEWS, type NewsItem } from '@/lib/news-data'
 
-const CROP_ART: Record<NewsItem['crop'], { bg: string; a: string; b: string }> = {
+type Crop = NonNullable<NewsItem['crop']>
+
+const CROP_ART: Record<Crop, { bg: string; a: string; b: string }> = {
   Rice: { bg: '#cfe8b4', a: '#4f9d3a', b: '#8ccf5f' },
   Chilli: { bg: '#f3d6c8', a: '#c9302c', b: '#4f8f33' },
   Cotton: { bg: '#e3ecd6', a: '#f7f7f0', b: '#4d8c39' },
@@ -13,7 +15,7 @@ const CROP_ART: Record<NewsItem['crop'], { bg: string; a: string; b: string }> =
 }
 
 /** Newspaper-cutting style thumbnail drawn in SVG when no photo is supplied. */
-function NewsArt({ crop }: { crop: NewsItem['crop'] }) {
+function NewsArt({ crop }: { crop: Crop }) {
   const c = CROP_ART[crop]
   return (
     <svg viewBox="0 0 160 100" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
