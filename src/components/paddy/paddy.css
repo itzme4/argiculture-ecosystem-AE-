@@ -1,0 +1,47 @@
+/* Scoped to .pf-root so nothing leaks into the rest of the app. */
+.pf-root {
+  --pf-bg: rgba(8, 26, 14, 0.84);
+  --pf-fg: #e6efe0;
+  --pf-ac: #80cf93;
+  --pf-bd: rgba(255, 255, 255, 0.22);
+  --pf-on: #0f2d0f;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--pf-fg);
+  font: 13px/1.35 system-ui, sans-serif;
+  contain: layout paint;
+}
+.pf-root .pf-host { position: absolute; inset: 0; }
+.pf-root canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.pf-root .p { position: absolute; z-index: 5; left: 8px; background: var(--pf-bg); border: 1px solid var(--pf-bd); border-radius: 12px; padding: 8px 10px; backdrop-filter: blur(8px); }
+.pf-root #top { top: 8px; max-width: 230px; }
+.pf-root #sens, .pf-root #bom { left: auto; right: 8px; top: 8px; z-index: 6; overflow: auto; }
+.pf-root #sens { width: min(370px, calc(100% - 16px)); max-height: 58%; font-size: 11px; }
+.pf-root #bom { max-width: 310px; max-height: 52%; font-size: 12px; }
+.pf-root #bot { left: auto; right: 8px; bottom: 8px; max-width: calc(100% - 16px); }
+.pf-root .r { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.pf-root .r:first-child { margin-top: 0; }
+.pf-root button { font: inherit; color: var(--pf-fg); background: transparent; border: 1px solid var(--pf-bd); border-radius: 18px; padding: 5px 10px; cursor: pointer; }
+.pf-root button:hover { border-color: var(--pf-ac); }
+.pf-root button.on { background: var(--pf-ac); color: var(--pf-on); border-color: var(--pf-ac); }
+.pf-root label { display: flex; gap: 6px; align-items: center; flex: 1; min-width: 130px; }
+.pf-root input[type='range'] { flex: 1; min-width: 60px; accent-color: var(--pf-ac); }
+.pf-root textarea { width: 100%; height: 110px; font-size: 10px; margin-top: 6px; background: rgba(0, 0, 0, 0.35); color: var(--pf-fg); border: 1px solid var(--pf-bd); border-radius: 8px; }
+.pf-root table th { font-weight: 600; }
+.pf-root .pf-status { position: absolute; inset: 0; z-index: 7; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; background: rgba(8, 26, 14, 0.9); }
+@media (max-width: 640px) {
+  .pf-root #top { max-width: calc(100% - 16px); }
+  .pf-root #bot { left: 8px; max-height: 46%; overflow: auto; }
+  .pf-root #sens, .pf-root #bom { top: auto; bottom: 8px; max-height: 40%; left: 8px; width: auto; max-width: none; }
+}
+
+/* Embedded on the homepage: compact controls, vertical page scroll still works on touch screens. */
+.pf-root.pf-embed canvas { touch-action: pan-y; }
+.pf-root.pf-embed #bom,
+.pf-root.pf-embed #top small,
+.pf-root.pf-embed #an,
+.pf-root.pf-embed #bot .r:nth-child(n + 3) { display: none !important; }
+.pf-root.pf-embed #bot .r button { padding: 4px 9px; font-size: 12px; }

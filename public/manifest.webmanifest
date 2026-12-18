@@ -1,0 +1,10 @@
+{
+  "name": "Agriculture Ecosystem",
+  "short_name": "AE Farm",
+  "description": "Smart farming platform for Andhra Pradesh farmers",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#f6fbf5",
+  "theme_color": "#1f7d40",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

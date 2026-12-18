@@ -1,0 +1,79 @@
+{
+  "app": {
+    "name": "एग्रीकल्चर इकोसिस्टम",
+    "tagline": "स्मार्ट खेती। मजबूत किसान। सुरक्षित कृषि।",
+    "brand": "AE"
+  },
+  "nav": {
+    "dashboard": "डैशबोर्ड",
+    "farms": "मेरे खेत",
+    "ai_assistant": "AI सहायक",
+    "crop_advisor": "फसल सलाहकार",
+    "crop_protection": "फसल सुरक्षा",
+    "weather": "मौसम",
+    "market": "बाजार",
+    "schemes": "सरकारी योजनाएं",
+    "jobs": "नौकरियां",
+    "equipment": "उपकरण",
+    "soil_health": "मृदा स्वास्थ्य",
+    "water": "जल प्रबंधन",
+    "records": "खेत रिकॉर्ड",
+    "calendar": "फसल कैलेंडर",
+    "community": "किसान समुदाय",
+    "expert": "विशेषज्ञ सहायता",
+    "notifications": "सूचनाएं",
+    "profile": "मेरी प्रोफाइल",
+    "settings": "सेटिंग्स",
+    "logout": "साइन आउट",
+    "admin": "एडमिन"
+  },
+  "auth": {
+    "login": "लॉगिन",
+    "get_access": "एक्सेस पाएं",
+    "signup": "खाता बनाएं",
+    "logout": "साइन आउट",
+    "email": "ईमेल पता",
+    "password": "पासवर्ड",
+    "confirm_password": "पासवर्ड की पुष्टि करें",
+    "full_name": "पूरा नाम",
+    "phone": "फ़ोन नंबर",
+    "forgot_password": "पासवर्ड भूल गए?",
+    "reset_password": "पासवर्ड रीसेट करें",
+    "demo_login": "डेमो लॉगिन",
+    "or": "या"
+  },
+  "dashboard": {
+    "greeting_morning": "सुप्रभात",
+    "greeting_afternoon": "नमस्ते",
+    "greeting_evening": "शुभ संध्या",
+    "welcome_new": "एग्रीकल्चर इकोसिस्टम में आपका स्वागत है",
+    "welcome_back": "वापसी पर स्वागत है",
+    "stats_farms": "मेरे खेत",
+    "stats_crops": "सक्रिय फसलें",
+    "stats_notifications": "सूचनाएं",
+    "stats_schemes": "सरकारी योजनाएं",
+    "quick_actions": "त्वरित कार्य",
+    "featured_schemes": "सरकारी योजनाएं",
+    "add_farm": "खेत जोड़ें"
+  },
+  "farms": {
+    "title": "मेरे खेत",
+    "add_farm": "खेत जोड़ें",
+    "empty_title": "आपकी खेती की यात्रा यहाँ से शुरू होती है",
+    "empty_desc": "व्यक्तिगत फसल सलाह, मौसम अलर्ट और AI सहायता पाने के लिए अपना पहला खेत जोड़ें।",
+    "save": "खेत सहेजें",
+    "view_map": "मैप देखें",
+    "view_3d": "3D देखें"
+  },
+  "common": {
+    "save": "सहेजें",
+    "cancel": "रद्द करें",
+    "back": "वापस",
+    "next": "अगला",
+    "skip": "छोड़ें",
+    "continue": "जारी रखें",
+    "loading": "लोड हो रहा है...",
+    "error": "कुछ गलत हो गया",
+    "demo_badge": "डेमो डेटा"
+  }
+}
