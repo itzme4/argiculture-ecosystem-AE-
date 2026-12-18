@@ -31,17 +31,6 @@ sun.castShadow=true;sun.shadow.mapSize.set(LOW?1024:2048,LOW?1024:2048);const S=
 scene.add(hemi,sun,sun.target);
 /* helpers */
 const M=(c,o={})=>new R.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o));
-/* Scene base and atmospheric clouds. Kept as real 3D objects so they scale and orbit with the model. */
-const baseM=M(0x6f9f43,{roughness:.92}),baseEdgeM=M(0x8f6f45,{roughness:.95}),baseShadowM=M(0x314b2a,{roughness:1});
-const baseShadow=new R.Mesh(new R.CircleGeometry(63,64),baseShadowM);baseShadow.rotation.x=-Math.PI/2;baseShadow.position.y=-2.15;baseShadow.scale.set(1.12,.72,1);baseShadow.receiveShadow=true;real.add(baseShadow);
-const base=new R.Mesh(new R.CylinderGeometry(58,62,3.2,64),baseM);base.position.y=-1.45;base.receiveShadow=true;base.castShadow=true;real.add(base);
-const baseEdge=new R.Mesh(new R.TorusGeometry(58,1.15,10,64),baseEdgeM);baseEdge.rotation.x=Math.PI/2;baseEdge.position.y=-2.8;baseEdge.scale.y=.72;baseEdge.receiveShadow=true;real.add(baseEdge);
-const cloudM=new R.MeshStandardMaterial({color:0xffffff,roughness:.82,transparent:true,opacity:.92,depthWrite:false});
-const clouds=new R.Group();
-const cloudSpecs=[[[-58,36,-38],[1.6,1,1.3]],[[58,44,-50],[1.9,1.15,1.2]],[[-72,30,18],[1.35,.9,1.1]],[[38,32,42],[1.55,.95,1.25]],[[0,48,-68],[2,.95,1.35]]];
-cloudSpecs.forEach(([position,scale])=>{const cloud=new R.Group();cloud.position.set(position[0],position[1],position[2]);cloud.scale.set(...scale);
-[[0,0,0,7],[7,1,1,5],[-7,1,-1,5],[14,-1,2,4],[-14,-1,1,4],[1,5,0,5]].forEach(([x,y,z,r])=>{const puff=new R.Mesh(new R.SphereGeometry(r,14,10),cloudM);puff.position.set(x,y,z);puff.castShadow=false;puff.receiveShadow=false;cloud.add(puff)});
-clouds.add(cloud)});real.add(clouds);
 const add=(g,m,x,y,z,p=scene)=>{const o=new R.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const bx=(w,h,d,m,x,y,z,p)=>add(new R.BoxGeometry(w,h,d),m,x,y,z,p);
 const steel=M(0x8a929c,{metalness:.85,roughness:.38}),dark=M(0x30353b,{metalness:.7,roughness:.5}),orange=M(0xd9822b,{roughness:.5,metalness:.3});
@@ -294,8 +283,6 @@ $('st').addEventListener('input',e=>tm=e.target.value/100);
 const G={az:.6,pol:1.08,dist:160,t:[0,6,0]},C={az:.6,pol:1.08,dist:160,t:[0,6,0]};
 const view=(az,pol,dist,t)=>Object.assign(G,{az,pol,dist,t});
 $('v0').onclick=()=>view(.6,1.08,160,[0,6,0]);$('v1').onclick=()=>view(0,.12,180,[0,0,0]);$('v2').onclick=()=>view(Math.PI,1.5,30,[0,6,26]);
-$('bZoomIn').onclick=()=>{G.dist=cl(G.dist*.82,12,230)};
-$('bZoomOut').onclick=()=>{G.dist=cl(G.dist*1.22,12,230)};
 const pts=new Map();let pd=0;const pinch=()=>{const a=[...pts.values()];return a.length<2?0:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);pd=pinch()});
 cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
@@ -314,7 +301,6 @@ nightK+=((night?1:0)-nightK)*.05;tc2.set(0x070b18);tp2.lerp(tc2,nightK);sun.inte
 let last=performance.now(),fr=0,raf=0,inView=true,disposed=false;
 function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;fr++;
 U.t.value+=dt;U.w.value+=((cyc?5.5:wind?2.4:1)-U.w.value)*dt*2;rainK+=((rainOn?1:0)-rainK)*dt*1.5;
-clouds.position.x=Math.sin(now*.00008)*3;
 const d=covG-cov;if(Math.abs(d)>1e-4){cov+=Math.sign(d)*Math.min(Math.abs(d),dt/7);$('sc').value=cov*100;applyCov()}
 $('bC').classList.toggle('on',covG>.5);$('bR').classList.toggle('on',rainOn);
 light();

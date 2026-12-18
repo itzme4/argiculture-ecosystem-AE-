@@ -67,8 +67,6 @@ const Panels = memo(function Panels() {
           <button id="v0">Orbit view</button>
           <button id="v1">Top view</button>
           <button id="v2">Inside</button>
-          <button id="bZoomOut" aria-label="Zoom out">- Zoom out</button>
-          <button id="bZoomIn" aria-label="Zoom in">+ Zoom in</button>
         </div>
         <div className="r">
           <label>Cover <input type="range" id="sc" min={0} max={100} defaultValue={0} /></label>
